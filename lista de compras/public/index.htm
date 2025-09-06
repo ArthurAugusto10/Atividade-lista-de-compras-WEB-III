@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Compras Cyberpunk</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        /* Variáveis CSS para cores neon */
+        :root {
+            --dark-bg: #1a1a2e; /* Fundo muito escuro */
+            --dark-bg-light: #16213e; /* Fundo um pouco mais claro */
+            --neon-blue: #0f8b8d; /* Azul ciano */
+            --neon-pink: #d90368; /* Rosa choque */
+            --neon-green: #28a745; /* Verde neon (mantido do original, mas pode ser alterado) */
+            --neon-yellow: #f8c000; /* Amarelo neon */
+            --text-light: #e0e0e0; /* Texto claro */
+            --text-dark: #8b9dc3; /* Texto mais escuro */
+        }
+
+        /* Substitua o seu 'body' atual por este código */
+body {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--text-light);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    /* --- NOVAS PROPRIEDADES PARA A IMAGEM DE FUNDO --- */
+    background-image: url(cyberpunk-background.jpg); /* << Troque o URL aqui */
+    background-size: cover; /* Faz a imagem cobrir toda a tela */
+    background-position: center center; /* Centraliza a imagem */
+    background-repeat: no-repeat; /* Evita que a imagem se repita */
+    background-attachment: fixed; /* Cria um efeito 'parallax' onde o fundo fica fixo ao rolar */
+}
+
+        .container {
+            max-width: 600px;
+            width: 100%; /* Garante que o container ocupe a largura máxima definida */
+            margin: 40px 20px; /* Margem lateral para telas menores */
+            padding: 30px;
+            background-color: var(--dark-bg-light);
+            box-shadow: 0 0 20px rgba(var(--neon-blue-rgb), 0.5), 0 0 40px rgba(var(--neon-pink-rgb), 0.3); /* Efeito neon na sombra */
+            border-radius: 12px;
+            border: 1px solid var(--neon-blue); /* Borda sutil de neon */
+            position: relative;
+            overflow: hidden;
+            z-index: 1; /* Garante que o conteúdo esteja acima dos efeitos de fundo */
+        }
+        
+        /* Efeito de glitch sutil no fundo do container */
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                repeating-linear-gradient(
+                    0deg,
+                    var(--dark-bg-light) 0px,
+                    var(--dark-bg-light) 1px,
+                    rgba(var(--neon-blue-rgb), 0.05) 1px,
+                    rgba(var(--neon-pink-rgb), 0.05) 2px
+                );
+            opacity: 0.1;
+            z-index: -1;
+            animation: backgroundGlitch 10s infinite alternate;
+        }
+
+        @keyframes backgroundGlitch {
+            0% { background-position: 0 0; }
+            50% { background-position: 5px 5px; }
+            100% { background-position: 0 0; }
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--neon-pink);
+            text-shadow: 0 0 10px var(--neon-pink), 0 0 20px var(--neon-pink), 0 0 30px var(--neon-blue);
+            margin-bottom: 30px;
+            font-family: 'Press Start 2P', cursive; /* Fonte para títulos/cabeçalhos para um toque retrô-futurista */
+            font-size: 1.8em;
+            letter-spacing: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            display: flex;
+            flex-wrap: wrap; /* Permite que os itens quebrem linha em telas pequenas */
+            gap: 15px;
+        }
+
+        .form-group input {
+            flex: 1;
+            min-width: 150px; /* Garante que o input não fique muito pequeno */
+            padding: 12px;
+            border: 1px solid var(--neon-blue);
+            border-radius: 8px;
+            font-size: 1em;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            outline: none; /* Remove a borda de foco padrão */
+            box-shadow: 0 0 5px var(--neon-blue); /* Sombra neon no foco */
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .form-group input:focus {
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 8px var(--neon-pink);
+        }
+
+        .form-group button {
+            padding: 12px 20px;
+            background-color: var(--neon-green);
+            color: var(--dark-bg); /* Texto escuro em botões claros */
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 0 10px rgba(var(--neon-green-rgb), 0.6);
+            transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+        }
+
+        .form-group button:hover {
+            background-color: var(--neon-yellow);
+            box-shadow: 0 0 15px rgba(var(--neon-yellow-rgb), 0.8);
+            transform: translateY(-2px);
+        }
+
+        .item-list {
+            list-style: none;
+            padding: 0;
+            border-top: 1px dashed var(--text-dark); /* Linha divisória sutil */
+        }
+
+        .item-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap; /* Para botões em nova linha em telas menores */
+            padding: 15px 0;
+            border-bottom: 1px dashed var(--text-dark);
+            font-size: 1.1em;
+            color: var(--text-light);
+            position: relative;
+        }
+
+        .item-list li:last-child {
+            border-bottom: none;
+        }
+
+        .item-list li span {
+            flex-grow: 1; /* Ocupa o espaço disponível */
+            margin-right: 15px;
+            line-height: 1.4;
+        }
+
+        .item-list li div {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px; /* Espaço entre texto e botões em telas pequenas */
+        }
+
+        .item-list button {
+            cursor: pointer;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            letter-spacing: 0.5px;
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn-edit {
+            background-color: var(--neon-blue);
+            color: var(--dark-bg-light);
+            box-shadow: 0 0 8px rgba(var(--neon-blue-rgb), 0.5);
+        }
+
+        .btn-edit:hover {
+            background-color: var(--neon-blue);
+            filter: brightness(1.2); /* Deixa mais brilhante no hover */
+            box-shadow: 0 0 12px rgba(var(--neon-blue-rgb), 0.8);
+        }
+
+        .btn-delete {
+            background-color: var(--neon-pink);
+            color: var(--dark-bg-light);
+            box-shadow: 0 0 8px rgba(var(--neon-pink-rgb), 0.5);
+        }
+
+        .btn-delete:hover {
+            background-color: var(--neon-pink);
+            filter: brightness(1.2);
+            box-shadow: 0 0 12px rgba(var(--neon-pink-rgb), 0.8);
+        }
+
+        /* Cores RGB para uso em rgba() */
+        body {
+            --neon-blue-rgb: 15, 139, 141;
+            --neon-pink-rgb: 217, 3, 104;
+            --neon-green-rgb: 40, 167, 69;
+            --neon-yellow-rgb: 248, 192, 0;
+        }
+
+        /* Responsividade básica */
+        @media (max-width: 480px) {
+            .form-group {
+                flex-direction: column;
+            }
+            .form-group input, .form-group button {
+                width: 100%;
+            }
+            .item-list li {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .item-list li span {
+                margin-bottom: 10px;
+                margin-right: 0;
+            }
+            .item-list li div {
+                width: 100%;
+                justify-content: flex-start;
+            }
+            h1 {
+                font-size: 1.5em;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>// Cyber List //</h1>
+        <form id="add-item-form">
+            <div class="form-group">
+                <input type="text" id="item-name" placeholder="Nome do produto [DAT-01]" required>
+                <input type="number" id="item-price" placeholder="Valor [CREDITS]" step="0.01" required>
+                <button type="submit">Adicionar [PROD]</button>
+            </div>
+        </form>
+        <ul id="shopping-list" class="item-list"></ul>
+    </div>
+
+    <script>
+        const apiUrl = 'http://localhost:3000/api';
+        const form = document.getElementById('add-item-form');
+        const itemNameInput = document.getElementById('item-name');
+        const itemPriceInput = document.getElementById('item-price');
+        const shoppingList = document.getElementById('shopping-list');
+
+        async function fetchItems() {
+            try {
+                const response = await fetch(`${apiUrl}/items`);
+                const items = await response.json();
+                shoppingList.innerHTML = '';
+                items.forEach(item => {
+                    const li = document.createElement('li');
+                    li.dataset.id = item._id;
+                    li.innerHTML = `
+                        <span>${item.name} - R$ ${Number(item.price).toFixed(2).replace('.', ',')}</span>
+                        <div>
+                            <button class="btn-edit" onclick="editItem('${item._id}')">Editar</button>
+                            <button class="btn-delete" onclick="deleteItem('${item._id}')">Excluir</button>
+                        </div>
+                    `;
+                    shoppingList.appendChild(li);
+                });
+            } catch (error) {
+                console.error('Falha ao carregar itens:', error);
+            }
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = itemNameInput.value;
+            const price = itemPriceInput.value;
+            try {
+                await fetch(`${apiUrl}/items`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, price })
+                });
+                form.reset();
+                fetchItems();
+            } catch (error) {
+                console.error('Falha ao adicionar item:', error);
+            }
+        });
+
+        async function deleteItem(id) {
+            if (confirm('Tem certeza que deseja excluir este item?')) {
+                try {
+                    await fetch(`${apiUrl}/items/${id}`, { method: 'DELETE' });
+                    fetchItems();
+                } catch (error) {
+                    console.error('Falha ao excluir item:', error);
+                }
+            }
+        }
+
+        async function editItem(id) {
+            try {
+                const itemElement = document.querySelector(`li[data-id='${id}'] span`);
+                const [currentName, currentPriceStr] = itemElement.textContent.split(' - R$ ');
+                const currentPrice = currentPriceStr.replace(',', '.');
+                
+                const newName = prompt("Novo nome do produto:", currentName);
+                if (newName === null || newName.trim() === '') return;
+
+                const newPriceStr = prompt("Novo valor do produto:", currentPrice);
+                const newPrice = parseFloat(newPriceStr.replace(',', '.'));
+                if (newPriceStr === null || isNaN(newPrice)) return;
+
+                await fetch(`${apiUrl}/items/${id}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name: newName, price: newPrice })
+                });
+                fetchItems();
+            } catch (error) {
+                console.error('Falha ao editar item:', error);
+            }
+        }
+
+        // Carrega os itens ao iniciar a página
+        fetchItems();
+    </script>
+</body>
+</html>
